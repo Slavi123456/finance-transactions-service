@@ -1,7 +1,11 @@
 import { and, asc, count, eq, ilike } from "drizzle-orm";
 import { categories, products } from "../db/schema.js";
 import type { Db } from "../db/client.js";
-import type { CreateProductInput, ListProductsQuery, UpdateProductInput } from "../schemas/product.schema.js";
+import type {
+  CreateProductInput,
+  ListProductsQuery,
+  UpdateProductInput,
+} from "../schemas/product.schema.js";
 
 export const escapeLike = (value: string) => value.replace(/[\\%_]/g, "\\$&");
 
@@ -53,7 +57,10 @@ export function createProductRepository(db: Db) {
     },
 
     async create(userId: string, data: CreateProductInput) {
-      const [row] = await db.insert(products).values({ ...data, userId }).returning({ id: products.id });
+      const [row] = await db
+        .insert(products)
+        .values({ ...data, userId })
+        .returning({ id: products.id });
       return row;
     },
 
@@ -67,7 +74,10 @@ export function createProductRepository(db: Db) {
     },
 
     async remove(userId: string, id: string) {
-      const rows = await db.delete(products).where(owned(userId, id)).returning({ id: products.id });
+      const rows = await db
+        .delete(products)
+        .where(owned(userId, id))
+        .returning({ id: products.id });
       return rows.length > 0;
     },
   };

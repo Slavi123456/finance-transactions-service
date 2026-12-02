@@ -19,5 +19,8 @@ export function renderStatement(doc: InstanceType<typeof PDFDocument>, data: Sta
     doc.text(line);
   }
 
-  doc.moveDown().fontSize(12).text(`Total: ${data.total.toFixed(2)}`);
+  doc
+    .moveDown()
+    .fontSize(12)
+    .text(`Total: ${data.total.toFixed(2)}`);
 }

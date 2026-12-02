@@ -31,7 +31,10 @@ export function createCategoryRepository(db: Db) {
     },
 
     async remove(userId: string, id: string) {
-      const rows = await db.delete(categories).where(owned(userId, id)).returning({ id: categories.id });
+      const rows = await db
+        .delete(categories)
+        .where(owned(userId, id))
+        .returning({ id: categories.id });
       return rows.length > 0;
     },
   };

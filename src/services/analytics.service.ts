@@ -20,7 +20,8 @@ export function createAnalyticsService({ analytics, products }: Deps) {
         : analytics.spendingByCategory(userId, q.from, q.to);
     },
 
-    monthlySummary: (userId: string, q: RangeQuery) => analytics.monthlySummary(userId, q.from, q.to),
+    monthlySummary: (userId: string, q: RangeQuery) =>
+      analytics.monthlySummary(userId, q.from, q.to),
 
     async cheapestProducts(userId: string, q: CheapestQuery) {
       const rows = await analytics.cheapestProducts(userId, q.from, q.to, q.limit);

@@ -15,7 +15,11 @@ describe("purchase service", () => {
     const service = createPurchaseService({ purchases, products });
 
     await expect(
-      service.create("user-1", { productId: crypto.randomUUID(), price: 1, purchasedOn: "2026-01-01" }),
+      service.create("user-1", {
+        productId: crypto.randomUUID(),
+        price: 1,
+        purchasedOn: "2026-01-01",
+      }),
     ).rejects.toMatchObject({ status: 404 });
   });
 });

@@ -1,6 +1,10 @@
 import type { CategoryRepo } from "../repositories/category.repository.js";
 import type { ProductRepo } from "../repositories/product.repository.js";
-import type { CreateProductInput, ListProductsQuery, UpdateProductInput } from "../schemas/product.schema.js";
+import type {
+  CreateProductInput,
+  ListProductsQuery,
+  UpdateProductInput,
+} from "../schemas/product.schema.js";
 import { AppError } from "../utils/app-error.js";
 
 interface Deps {
@@ -10,7 +14,8 @@ interface Deps {
 
 export function createProductService({ products, categories }: Deps) {
   async function assertCategory(userId: string, categoryId: string) {
-    if (!(await categories.findById(userId, categoryId))) throw new AppError(404, "Category not found");
+    if (!(await categories.findById(userId, categoryId)))
+      throw new AppError(404, "Category not found");
   }
 
   async function get(userId: string, id: string) {

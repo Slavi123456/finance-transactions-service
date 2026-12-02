@@ -1,6 +1,10 @@
 import type { Request, Response } from "express";
 import type { ProductService } from "../services/product.service.js";
-import type { CreateProductInput, ListProductsQuery, UpdateProductInput } from "../schemas/product.schema.js";
+import type {
+  CreateProductInput,
+  ListProductsQuery,
+  UpdateProductInput,
+} from "../schemas/product.schema.js";
 import { getUserId, validated } from "../utils/http.js";
 
 type IdParams = { params: { id: string } };

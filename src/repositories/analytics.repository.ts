@@ -4,7 +4,13 @@ import type { Db } from "../db/client.js";
 type CategoryTotal = { category: string; total: number };
 type CategoryMonthTotal = { month: string; category: string; total: number };
 type MonthSummary = { month: string; total: number; count: number; change: number | null };
-type CheapestRow = { category: string; month: string; product: string; min_price: number; price_rank: number };
+type CheapestRow = {
+  category: string;
+  month: string;
+  product: string;
+  min_price: number;
+  price_rank: number;
+};
 type PricePoint = { purchased_on: string; price: number; shop: string | null };
 type ShopStats = { shop: string; avg_price: number; min_price: number; purchases: number };
 

@@ -1,7 +1,12 @@
 import { Router } from "express";
 import type { AnalyticsController } from "../controllers/analytics.controller.js";
 import { validate } from "../middleware/validate.js";
-import { bestShopsQuery, cheapestQuery, rangeQuery, spendingQuery } from "../schemas/analytics.schema.js";
+import {
+  bestShopsQuery,
+  cheapestQuery,
+  rangeQuery,
+  spendingQuery,
+} from "../schemas/analytics.schema.js";
 import { idParams } from "../schemas/common.js";
 
 export function createAnalyticsRouter(c: AnalyticsController) {

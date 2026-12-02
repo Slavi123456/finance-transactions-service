@@ -106,7 +106,10 @@ export function createPurchaseRepository(db: Db) {
     },
 
     async remove(userId: string, id: string) {
-      const rows = await db.delete(purchases).where(owned(userId, id)).returning({ id: purchases.id });
+      const rows = await db
+        .delete(purchases)
+        .where(owned(userId, id))
+        .returning({ id: purchases.id });
       return rows.length > 0;
     },
   };

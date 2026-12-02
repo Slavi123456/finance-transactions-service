@@ -42,18 +42,12 @@
         "categories_user_name_uq": {
           "name": "categories_user_name_uq",
           "nullsNotDistinct": false,
-          "columns": [
-            "user_id",
-            "name"
-          ]
+          "columns": ["user_id", "name"]
         },
         "categories_id_user_uq": {
           "name": "categories_id_user_uq",
           "nullsNotDistinct": false,
-          "columns": [
-            "id",
-            "user_id"
-          ]
+          "columns": ["id", "user_id"]
         }
       },
       "policies": {},
@@ -125,14 +119,8 @@
           "name": "products_category_user_fk",
           "tableFrom": "products",
           "tableTo": "categories",
-          "columnsFrom": [
-            "category_id",
-            "user_id"
-          ],
-          "columnsTo": [
-            "id",
-            "user_id"
-          ],
+          "columnsFrom": ["category_id", "user_id"],
+          "columnsTo": ["id", "user_id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -142,18 +130,12 @@
         "products_user_id_name_unique": {
           "name": "products_user_id_name_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "user_id",
-            "name"
-          ]
+          "columns": ["user_id", "name"]
         },
         "products_id_user_id_unique": {
           "name": "products_id_user_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "id",
-            "user_id"
-          ]
+          "columns": ["id", "user_id"]
         }
       },
       "policies": {},
@@ -264,14 +246,8 @@
           "name": "purchases_product_user_fk",
           "tableFrom": "purchases",
           "tableTo": "products",
-          "columnsFrom": [
-            "product_id",
-            "user_id"
-          ],
-          "columnsTo": [
-            "id",
-            "user_id"
-          ],
+          "columnsFrom": ["product_id", "user_id"],
+          "columnsTo": ["id", "user_id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }

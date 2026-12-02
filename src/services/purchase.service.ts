@@ -41,7 +41,8 @@ export function createPurchaseService({ purchases, products }: Deps) {
 
     async update(userId: string, id: string, input: UpdatePurchaseInput) {
       if (input.productId) await assertProduct(userId, input.productId);
-      if (!(await purchases.update(userId, id, input))) throw new AppError(404, "Purchase not found");
+      if (!(await purchases.update(userId, id, input)))
+        throw new AppError(404, "Purchase not found");
       return get(userId, id);
     },
 

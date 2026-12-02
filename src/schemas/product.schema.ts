@@ -8,7 +8,9 @@ const productBase = z.object({
 });
 
 export const createProductSchema = productBase;
-export const updateProductSchema = productBase.partial().refine(nonEmpty, "Provide at least one field");
+export const updateProductSchema = productBase
+  .partial()
+  .refine(nonEmpty, "Provide at least one field");
 
 export const listProductsQuery = z.object({
   categoryId: z.uuid().optional(),

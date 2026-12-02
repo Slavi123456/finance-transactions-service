@@ -6,12 +6,14 @@ const purchaseBase = z.object({
   shop: z.string().trim().max(100).nullable().optional(),
   quantity: z.number().positive().max(9_999_999).nullable().optional(),
   unit: z.string().trim().max(20).nullable().optional(),
-  price: z.number().min(0).max(9_999_999_999), 
+  price: z.number().min(0).max(9_999_999_999),
   purchasedOn: isoDate,
 });
 
 export const createPurchaseSchema = purchaseBase;
-export const updatePurchaseSchema = purchaseBase.partial().refine(nonEmpty, "Provide at least one field");
+export const updatePurchaseSchema = purchaseBase
+  .partial()
+  .refine(nonEmpty, "Provide at least one field");
 
 export const listPurchasesQuery = z
   .object({

@@ -41,18 +41,12 @@
       "uniqueConstraints": {
         "categories_user_name_uq": {
           "name": "categories_user_name_uq",
-          "columns": [
-            "user_id",
-            "name"
-          ],
+          "columns": ["user_id", "name"],
           "nullsNotDistinct": false
         },
         "categories_id_user_uq": {
           "name": "categories_id_user_uq",
-          "columns": [
-            "id",
-            "user_id"
-          ],
+          "columns": ["id", "user_id"],
           "nullsNotDistinct": false
         }
       },
@@ -124,15 +118,9 @@
         "products_category_user_fk": {
           "name": "products_category_user_fk",
           "tableFrom": "products",
-          "columnsFrom": [
-            "category_id",
-            "user_id"
-          ],
+          "columnsFrom": ["category_id", "user_id"],
           "tableTo": "categories",
-          "columnsTo": [
-            "id",
-            "user_id"
-          ],
+          "columnsTo": ["id", "user_id"],
           "onUpdate": "no action",
           "onDelete": "set null"
         }
@@ -141,18 +129,12 @@
       "uniqueConstraints": {
         "products_user_id_name_unique": {
           "name": "products_user_id_name_unique",
-          "columns": [
-            "user_id",
-            "name"
-          ],
+          "columns": ["user_id", "name"],
           "nullsNotDistinct": false
         },
         "products_id_user_id_unique": {
           "name": "products_id_user_id_unique",
-          "columns": [
-            "id",
-            "user_id"
-          ],
+          "columns": ["id", "user_id"],
           "nullsNotDistinct": false
         }
       },
@@ -263,15 +245,9 @@
         "purchases_product_user_fk": {
           "name": "purchases_product_user_fk",
           "tableFrom": "purchases",
-          "columnsFrom": [
-            "product_id",
-            "user_id"
-          ],
+          "columnsFrom": ["product_id", "user_id"],
           "tableTo": "products",
-          "columnsTo": [
-            "id",
-            "user_id"
-          ],
+          "columnsTo": ["id", "user_id"],
           "onUpdate": "no action",
           "onDelete": "restrict"
         }
