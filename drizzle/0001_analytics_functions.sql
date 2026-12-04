@@ -38,3 +38,4 @@ AS $$
   FROM ranked
   WHERE price_rank <= p_limit
   ORDER BY category, month, price_rank;
+$$;

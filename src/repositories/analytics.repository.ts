@@ -71,7 +71,7 @@ export function createAnalyticsRepository(db: Db) {
 
     async cheapestProducts(userId: string, from: string, to: string, limit: number) {
       const result = await db.execute<CheapestRow>(sql`
-        SELECT category, month, product, minPrice, price_rank::int AS priceRank
+        SELECT category, month, product, min_price, price_rank::int AS priceRank
         FROM cheapest_products_by_month(${userId}::uuid, ${from}::date, ${to}::date, ${limit}::int)
       `);
       return result.rows;

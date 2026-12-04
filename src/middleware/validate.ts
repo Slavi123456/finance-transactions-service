@@ -11,7 +11,7 @@ export const validate = (schemas: Schemas) => (req: Request, res: Response, next
   res.locals.validated = {
     body: schemas.body?.parse(req.body),
     query: schemas.query?.parse(req.query),
-    params: schemas.body?.parse(req.params),
+    params: schemas.params?.parse(req.params),
   };
   next();
 };
