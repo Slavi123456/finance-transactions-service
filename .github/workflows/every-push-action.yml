@@ -1,0 +1,41 @@
+name: Every push lint and test check
+on:
+  push:
+  pull_request:
+
+jobs:
+  Linting:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Format code
+        run: npm run format:check
+
+      - name: Run TS checks
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+  Unit-Testing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Test code
+        run: npm run test

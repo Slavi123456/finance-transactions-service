@@ -2,10 +2,13 @@ name: Build and publish Docker image
 
 on:
   push:
-    branches: [main]
+    branches: [master]
+
+permissions:
+  contents: read
 
 jobs:
-  publish:
+  Docker-image-publish:
     runs-on: ubuntu-latest
 
     steps:
@@ -27,5 +30,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/auth-service:${{ github.sha }}
-            ${{ secrets.DOCKERHUB_USERNAME }}/auth-service:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/transaction-service:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/transaction-service:latest
