@@ -9,7 +9,7 @@ if (!env.DATABASE_URL?.includes("test")) {
 
 export default defineConfig({
   test: {
-    env ,
+    env,
     include: ["tests/integration/**/*.test.ts"],
     fileParallelism: false,
     testTimeout: 15_000,

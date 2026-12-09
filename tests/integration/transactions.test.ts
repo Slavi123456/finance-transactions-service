@@ -15,7 +15,10 @@ const alice = tokenFor(crypto.randomUUID());
 const bob = tokenFor(crypto.randomUUID());
 
 async function seed(token: string) {
-  const category = await request(app).post("/api/v1/categories").set(auth(token)).send({ name: "dairy" });
+  const category = await request(app)
+    .post("/api/v1/categories")
+    .set(auth(token))
+    .send({ name: "dairy" });
   const product = await request(app)
     .post("/api/v1/products")
     .set(auth(token))
@@ -24,7 +27,11 @@ async function seed(token: string) {
     .post("/api/v1/purchases")
     .set(auth(token))
     .send({ productId: product.body.id, price: 1.2, shop: "Lidl", purchasedOn: "2026-03-05" });
-  return { categoryId: category.body.id as string, productId: product.body.id as string, purchaseId: purchase.body.id as string };
+  return {
+    categoryId: category.body.id as string,
+    productId: product.body.id as string,
+    purchaseId: purchase.body.id as string,
+  };
 }
 
 beforeEach(async () => {
@@ -50,9 +57,15 @@ describe("user isolation", () => {
     expect(list.status).toBe(200);
     expect(list.body.total).toBe(0);
 
-    expect((await request(app).get(`/api/v1/purchases/${ids.purchaseId}`).set(auth(bob))).status).toBe(404);
-    expect((await request(app).delete(`/api/v1/purchases/${ids.purchaseId}`).set(auth(bob))).status).toBe(404);
-    expect((await request(app).get(`/api/v1/products/${ids.productId}`).set(auth(bob))).status).toBe(404);
+    expect(
+      (await request(app).get(`/api/v1/purchases/${ids.purchaseId}`).set(auth(bob))).status,
+    ).toBe(404);
+    expect(
+      (await request(app).delete(`/api/v1/purchases/${ids.purchaseId}`).set(auth(bob))).status,
+    ).toBe(404);
+    expect(
+      (await request(app).get(`/api/v1/products/${ids.productId}`).set(auth(bob))).status,
+    ).toBe(404);
   });
 
   it("does not let a user buy another user's product", async () => {
@@ -107,6 +120,11 @@ describe("analytics", () => {
       .set(auth(alice));
 
     expect(res.status).toBe(200);
-    expect(res.body[0]).toMatchObject({ category: "dairy", month: "2026-03", product: "Milk 1L", rank: 1 });
+    expect(res.body[0]).toMatchObject({
+      category: "dairy",
+      month: "2026-03",
+      product: "Milk 1L",
+      rank: 1,
+    });
   });
 });
