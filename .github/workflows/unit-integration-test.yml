@@ -53,6 +53,7 @@ jobs:
         env:
           NODE_ENV: test
           JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
+          CORS_ORIGIN: http://localhost:5173
 
   Unit_tests:
     strategy:
