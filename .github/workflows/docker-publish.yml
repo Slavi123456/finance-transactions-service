@@ -45,7 +45,7 @@ jobs:
 
           docker run -d \
             --name transactions-test \
-            -p 3000:3000 \
+            -p 3002:3002 \
             -e NODE_ENV=production \
             -e DATABASE_URL \
             -e JWT_ACCESS_SECRET \
@@ -55,7 +55,7 @@ jobs:
           healthy=false
 
           for i in {1..30}; do
-            if curl -fsS http://localhost:3000/health; then
+            if curl -fsS http://localhost:3002/health; then
               echo "Container is healthy"
               healthy=true
               break
