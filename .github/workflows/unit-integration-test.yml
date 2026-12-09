@@ -1,0 +1,73 @@
+name: Unit and Integration test
+on:
+  push:
+  pull_request:
+jobs:
+  Integration_tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+        node_version: [24.x]
+    runs-on: ${{matrix.os}}
+
+    env:
+      DATABASE_PASSWORD: postgres
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/transactions_test
+
+    steps:
+      - name: Enable the preinstalled on the OS PostgreSQL service
+        run: |
+          sudo systemctl start postgresql.service
+          pg_isready
+          sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD '${DATABASE_PASSWORD}';"
+          sudo -u postgres createdb -O postgres transactions_test
+
+      - name: Check PostgreSQL version
+        run: psql --version
+
+      - name: Clone the repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node_version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check database connection
+        run: |
+          PGPASSWORD="$DATABASE_PASSWORD" psql \
+            -h localhost \
+            -U postgres \
+            -d transactions_test \
+            -c "SELECT current_database(), current_user;"
+
+      - name: Run migrations
+        run: npm run db:migrate
+
+      - name: Run tests
+        run: npm run test:integration
+        env:
+          NODE_ENV: test
+          JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
+          BCRYPT_ROUNDS: 4
+          CORS_ORIGIN: http://localhost:5173
+
+  Unit_tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+        node_version: [24.x]
+    runs-on: ${{matrix.os}}
+    steps:
+      - name: Clone the repository
+        uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm run test:unit

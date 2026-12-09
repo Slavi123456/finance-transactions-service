@@ -1,12 +1,18 @@
+import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
+
+const env = loadEnv("test", process.cwd(), "");
+
+if (!env.DATABASE_URL?.includes("test")) {
+  throw new Error("DATABASE_URL in .env.test must point to a test database, not your dev one.");
+}
 
 export default defineConfig({
   test: {
-    env: {
-      NODE_ENV: "test",
-      DATABASE_URL: "postgres://transactions:transactions@localhost:5434/transactions_test",
-      JWT_ACCESS_SECRET: "38714bfc5a5c46e89a137f145b8728ea4fd566b8e622ad3806106bc0a1b6df6a",
-    },
-    fileParallelism: false, // integration tests share one database
+    env ,
+    include: ["tests/integration/**/*.test.ts"],
+    fileParallelism: false,
+    testTimeout: 15_000,
+    hookTimeout: 30_000,
   },
 });
