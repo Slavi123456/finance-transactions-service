@@ -3,7 +3,7 @@ import { AppError } from "../utils/app-error.js";
 import { env } from "../config/env.js";
 import jwt from "jsonwebtoken";
 
-const bearerStringSize = 7;
+const bearerStringSize = "Bearer ".length;
 
 export function authenticate(req: Request, res: Response, next: NextFunction) {
   const header = req.headers.authorization;
